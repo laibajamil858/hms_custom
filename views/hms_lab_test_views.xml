@@ -1,0 +1,84 @@
+<odoo>
+
+    <record id="view_hms_lab_test_list" model="ir.ui.view">
+        <field name="name">hospital.lab.test.list</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <tree string="Lab Tests">
+                <field name="test_code"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="test_name"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'ordered'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'result_ready'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hms_lab_test_form" model="ir.ui.view">
+        <field name="name">hospital.lab.test.form</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <form string="Lab Test">
+                <header>
+                    <button name="action_start_progress" type="object"
+                            string="Start Progress" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'ordered')]}"/>
+                    <button name="action_mark_result_ready" type="object"
+                            string="Mark Result Ready" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="ordered,in_progress,result_ready"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                            <field name="appointment_id"/>
+                        </group>
+                        <group>
+                            <field name="test_name"/>
+                            <field name="test_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="result"
+                               attrs="{'readonly': [('state', '=', 'ordered')]}"
+                               placeholder="Result will be entered once testing starts..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hms_lab_test_search" model="ir.ui.view">
+        <field name="name">hospital.lab.test.search</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <search string="Search Lab Tests">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="test_name"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Doctor" name="group_doctor"
+                            context="{'group_by': 'doctor_id'}"/>
+                    <filter string="Patient" name="group_patient"
+                            context="{'group_by': 'patient_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hms_lab_test" model="ir.actions.act_window">
+        <field name="name">Lab Tests</field>
+        <field name="res_model">hospital.lab.test</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

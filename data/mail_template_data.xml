@@ -1,0 +1,22 @@
+<odoo noupdate="1">
+
+    <!-- Section 14.4: Appointment Notification Email Template Setup -->
+    <record id="email_template_appointment_notification" model="mail.template">
+        <field name="name">HMS: Appointment Notification Email</field>
+        <field name="model">hospital.appointment</field>
+        <field name="subject">Appointment Update - ${object.appointment_code}</field>
+        <field name="email_to">${object.patient_id.contact or ''}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: 'Lucida Grande', Helvetica, Verdana, Arial, sans-serif; font-size: 13px; padding: 10px;">
+                <p>Dear ${object.patient_id.name},</p>
+                <p>This is an automated notification regarding your appointment <strong>${object.appointment_code}</strong> with Dr. ${object.doctor_id.name}.</p>
+                <p><strong>Appointment Date:</strong> ${object.date}</p>
+                <p><strong>Status:</strong> ${object.state}</p>
+                <br/>
+                <p>Thank you,<br/>Hospital Management Team</p>
+            </div>
+        </field>
+    </record>
+
+</odoo>
+

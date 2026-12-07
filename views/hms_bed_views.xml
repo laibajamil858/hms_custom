@@ -1,0 +1,64 @@
+<odoo>
+
+    <!-- Hospital Bed Tree View -->
+    <record id="view_hospital_bed_tree" model="ir.ui.view">
+        <field name="name">hospital.bed.tree</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <tree string="Hospital Beds">
+                <field name="bed_number"/>
+                <field name="ward_id"/>
+                <field name="is_occupied"/>
+                <field name="patient_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Hospital Bed Form View -->
+    <record id="view_hospital_bed_form" model="ir.ui.view">
+        <field name="name">hospital.bed.form</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <form string="Hospital Bed">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="bed_number"/>
+                            <field name="ward_id"/>
+                        </group>
+                        <group>
+                            <field name="is_occupied"/>
+                            <field name="patient_id" attrs="{'invisible': [('is_occupied', '=', False)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hospital_bed_search" model="ir.ui.view">
+        <field name="name">hospital.bed.search</field>
+        <field name="model">hospital.bed</field>
+        <field name="arch" type="xml">
+            <search string="Search Beds">
+                <field name="bed_number"/>
+                <field name="ward_id"/>
+                <filter string="Available Beds" name="available_beds" domain="[('is_occupied', '=', False)]"/>
+                <filter string="Occupied Beds" name="occupied_beds" domain="[('is_occupied', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Ward" name="group_by_ward" context="{'group_by': 'ward_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <!-- Hospital Bed Window Action -->
+    <record id="action_hms_bed" model="ir.actions.act_window">
+        <field name="name">Beds</field>
+        <field name="res_model">hospital.bed</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="search_view_id" ref="view_hospital_bed_search"/>
+    </record>
+
+
+</odoo>

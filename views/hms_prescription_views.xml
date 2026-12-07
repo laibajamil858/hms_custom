@@ -1,0 +1,69 @@
+<odoo>
+
+    <record id="view_hms_prescription_list" model="ir.ui.view">
+        <field name="name">hospital.prescription.list</field>
+        <field name="model">hospital.prescription</field>
+        <field name="arch" type="xml">
+            <tree string="Prescriptions">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hms_prescription_form" model="ir.ui.view">
+        <field name="name">hospital.prescription.form</field>
+        <field name="model">hospital.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Prescription">
+                <header>
+                    <button name="action_print_prescription" type="object"
+                            string="Print" class="btn-primary"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="appointment_id"/>
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medicines">
+                            <field name="medicine_line_ids">
+                                <tree editable="bottom">
+                                    <field name="medicine_id" string="Medicine Dropdown"/>
+                                    <field name="medicine_name" string="Medicine Name"/>
+                                    <field name="dosage"/>
+                                    <field name="duration_days"/>
+                                    <field name="dispensed"/>
+                                    <button name="action_dispense" type="object" string="Dispense"
+                                            class="btn-success" attrs="{'invisible': [('dispensed', '=', True)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hms_prescription" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">hospital.prescription</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- 2. Bridge Action for Reports > Patient Prescription Slip Menu -->
+    <record id="action_prescription_report_menu_bridge" model="ir.actions.act_window">
+        <field name="name">Patient Prescription Slips</field>
+        <field name="res_model">hospital.prescription</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

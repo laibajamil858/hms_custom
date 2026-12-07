@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report1" language="groovy" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40" uuid="f2b7603a-1a21-42ca-b274-f217c8cdf89e">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="IDS" class="java.util.Collection">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+    hp.id AS prescription_id,
+    hp.date AS prescription_date,
+    pat.patient_code AS patient_code,
+    pat.name AS patient_name,
+    pat.age AS patient_age,
+    pat.gender AS patient_gender,
+    doc.name AS doctor_name,
+    doc.specialization AS doctor_specialization,
+    hpl.medicine_name AS medicine_name,
+    hpl.dosage AS dosage,
+    hpl.duration_days AS duration_days
+FROM hospital_prescription hp
+LEFT JOIN hospital_patient pat ON hp.patient_id = pat.id
+LEFT JOIN hospital_doctor doc ON hp.doctor_id = doc.id
+LEFT JOIN hospital_prescription_line hpl ON hpl.prescription_id = hp.id
+WHERE $X{IN, hp.id, IDS}]]>
+	</queryString>
+	<field name="prescription_id" class="java.lang.Integer"/>
+	<field name="prescription_date" class="java.sql.Date"/>
+	<field name="patient_code" class="java.lang.String"/>
+	<field name="patient_name" class="java.lang.String"/>
+	<field name="patient_age" class="java.lang.Integer"/>
+	<field name="patient_gender" class="java.lang.String"/>
+	<field name="doctor_name" class="java.lang.String"/>
+	<field name="doctor_specialization" class="java.lang.String"/>
+	<field name="medicine_name" class="java.lang.String"/>
+	<field name="dosage" class="java.lang.String"/>
+	<field name="duration_days" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="109" splitType="Stretch">
+			<staticText>
+				<reportElement x="110" y="18" width="405" height="40" uuid="3767e803-9777-4bae-953c-8faac7696734"/>
+				<textElement>
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[City Healthcare Hospital]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="58" width="183" height="30" uuid="5e82aed0-fe79-40eb-aa0b-b8fa028427c8"/>
+				<textElement>
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Patient Prescription Slip]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="316" y="58" width="199" height="30" uuid="5c2a9772-cfc6-4ec2-9d19-a44c949edfe5"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Generated Date: " + $F{prescription_date}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="0" y="11" width="110" height="88" uuid="23aa1a49-4c33-4263-a59f-14170641f1da"/>
+				<imageExpression><![CDATA["C:\\Users\\AL Rehman\\Pictures\\h.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="148" splitType="Stretch">
+			<textField>
+				<reportElement x="40" y="28" width="201" height="25" uuid="5841c78f-b761-4855-840f-acc1f2d88efa"/>
+				<textElement>
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{patient_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="335" y="28" width="180" height="25" uuid="73443d75-83df-42e1-b188-94819312304f"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{patient_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="85" y="63" width="156" height="25" uuid="83401872-4d12-47bc-8490-5add7c2c1c24"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{patient_age} + " / " + $F{patient_gender}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="346" y="63" width="169" height="25" uuid="6a591e89-afb0-49f1-830a-af93d62d4b87"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{doctor_name}  + " (" + $F{doctor_specialization} + ")"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="119" width="176" height="25" uuid="64632416-e588-4599-bd9b-626147434eb8"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Medicine]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="176" y="119" width="196" height="25" uuid="75929836-add8-4f4f-bd47-325db49ef793"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Dosage]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="372" y="119" width="143" height="25" uuid="12f1070b-510f-46ff-b718-f42460f697d6"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Duration (Days)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="28" width="40" height="25" uuid="e59aa88f-2f78-4443-a7a9-1195042a6599"/>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Code:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="63" width="85" height="25" uuid="f02eac56-a660-4ef7-9900-6af9e05f9298"/>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Age/Gender:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="28" width="40" height="25" uuid="26a2d3bc-5423-4462-ba69-4694b1088f2a"/>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Name:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="63" width="51" height="25" uuid="5a054789-d9e0-4df3-a789-93919f03dc96"/>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Doctor:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="0" width="515" height="1" uuid="93287c7b-265b-43c3-911a-69d8aa2a2dcd"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="1" width="176" height="25" uuid="d1964aa3-a474-4dc8-a982-c41a20d61c32"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{medicine_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="176" y="1" width="196" height="25" uuid="e4158f91-564a-4cda-8cc2-2dcd7faa3c8a"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dosage}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="372" y="0" width="143" height="25" uuid="74258ce1-73a6-40e0-9b33-0b2e4a715f08"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{duration_days}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="55" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="29" width="184" height="25" uuid="6353deb5-abf8-4835-a6b0-963697fe6ee4"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="348" y="30" width="127" height="25" uuid="d8c06160-2528-47ee-886a-e31c262d8589"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Doctor's Signature]]></text>
+			</staticText>
+			<line>
+				<reportElement x="319" y="28" width="180" height="1" uuid="5813d0e8-e6ed-410d-8c85-28c9314fa7b4"/>
+			</line>
+		</band>
+	</pageFooter>
+</jasperReport>

@@ -1,0 +1,366 @@
+<odoo>
+    <data noupdate="1">
+
+    <!-- ================= Departments ================= -->
+    <record id="demo_dept_cardio" model="hospital.department">
+        <field name="name">Cardiology</field>
+        <field name="code">CARD</field>
+    </record>
+    <record id="demo_dept_pediatrics" model="hospital.department">
+        <field name="name">Pediatrics</field>
+        <field name="code">PED</field>
+    </record>
+    <record id="demo_dept_ortho" model="hospital.department">
+        <field name="name">Orthopedics</field>
+        <field name="code">ORTHO</field>
+    </record>
+
+    <!-- ================= Doctors ================= -->
+    <record id="demo_doctor_ahmed" model="hospital.doctor">
+        <field name="name">Dr. Ahmed Khan</field>
+        <field name="specialization">Cardiologist</field>
+        <field name="department_id" ref="demo_dept_cardio"/>
+        <field name="contact">+92 300 1111111</field>
+    </record>
+    <record id="demo_doctor_sara" model="hospital.doctor">
+        <field name="name">Dr. Sara Ali</field>
+        <field name="specialization">Pediatrician</field>
+        <field name="department_id" ref="demo_dept_pediatrics"/>
+        <field name="contact">+92 300 2222222</field>
+    </record>
+    <record id="demo_doctor_bilal" model="hospital.doctor">
+        <field name="name">Dr. Bilal Sheikh</field>
+        <field name="specialization">Orthopedic Surgeon</field>
+        <field name="department_id" ref="demo_dept_ortho"/>
+        <field name="contact">+92 300 3333333</field>
+    </record>
+
+    <!-- ================= Doctor Availability ================= -->
+    <!-- Dr. Ahmed Khan: Monday & Wednesday, 09:00 - 13:00 -->
+    <record id="demo_avail_ahmed_mon" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">0</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+    <record id="demo_avail_ahmed_tue" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">1</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+    <record id="demo_avail_ahmed_wed" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">2</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+     <record id="demo_avail_ahmed_thu" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">3</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+     <record id="demo_avail_ahmed_fri" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">4</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+     <record id="demo_avail_ahmed_sat" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="day_of_week">5</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">13.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+    <!-- Dr. Sara Ali: Tuesday & Thursday, 10:00 - 14:00 -->
+    <record id="demo_avail_sara_tue" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="day_of_week">1</field>
+        <field name="time_from">10.0</field>
+        <field name="time_to">14.0</field>
+        <field name="shift_type">evening</field>
+    </record>
+    <record id="demo_avail_sara_thu" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="day_of_week">3</field>
+        <field name="time_from">10.0</field>
+        <field name="time_to">14.0</field>
+        <field name="shift_type">evening</field>
+    </record>
+    <!-- Dr. Bilal Sheikh: Monday afternoon & Friday morning -->
+    <record id="demo_avail_bilal_mon" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="day_of_week">0</field>
+        <field name="time_from">14.0</field>
+        <field name="time_to">18.0</field>
+        <field name="shift_type">evening</field>
+    </record>
+    <record id="demo_avail_bilal_fri" model="hospital.doctor.availability">
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="day_of_week">4</field>
+        <field name="time_from">9.0</field>
+        <field name="time_to">12.0</field>
+        <field name="shift_type">morning</field>
+    </record>
+
+    <!-- ================= Patients ================= -->
+    <record id="demo_patient_ali" model="hospital.patient">
+        <field name="name">Ali Raza</field>
+        <field name="dob">1990-05-14</field>
+        <field name="gender">male</field>
+        <field name="blood_group">o+</field>
+        <field name="contact">+92 301 1111111</field>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="state">admitted</field>
+        <field name="insurance_provider">State Life Insurance</field>
+        <field name="policy_number">SL-2027-001</field>
+        <field name="coverage_percentage">20.0</field>
+    </record>
+    <record id="demo_patient_fatima" model="hospital.patient">
+        <field name="name">Fatima Noor</field>
+        <field name="dob">2015-08-20</field>
+        <field name="gender">female</field>
+        <field name="blood_group">a+</field>
+        <field name="contact">+92 301 2222222</field>
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="state">draft</field>
+    </record>
+    <record id="demo_patient_zainab" model="hospital.patient">
+        <field name="name">Zainab Iqbal</field>
+        <field name="dob">1985-01-30</field>
+        <field name="gender">female</field>
+        <field name="blood_group">b+</field>
+        <field name="contact">+92 301 3333333</field>
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="state">discharged</field>
+    </record>
+    <record id="demo_patient_usman" model="hospital.patient">
+        <field name="name">Usman Tariq</field>
+        <field name="dob">1978-11-02</field>
+        <field name="gender">male</field>
+        <field name="blood_group">ab-</field>
+        <field name="contact">+92 301 4444444</field>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="state">admitted</field>
+        <field name="insurance_provider">Adamjee Insurance</field>
+        <field name="policy_number">AIC-2027-312</field>
+        <field name="coverage_percentage">85.0</field>
+
+    </record>
+    <record id="demo_patient_ayesha" model="hospital.patient">
+        <field name="name">Ayesha Malik</field>
+        <field name="dob">2001-03-17</field>
+        <field name="gender">female</field>
+        <field name="blood_group">o-</field>
+        <field name="contact">+92 301 5555555</field>
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- ================= Appointments ================= -->
+    <!-- Dates below fall on Mon/Tue/Wed/Thu/Fri to satisfy each doctor's -->
+    <!-- weekly availability constraint (see 4.7 in the requirement doc). -->
+    <record id="demo_appt_1" model="hospital.appointment">
+        <field name="patient_id" ref="demo_patient_ali"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="date">2027-03-01</field> <!-- Monday -->
+        <field name="time_slot">10.0</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="demo_appt_2" model="hospital.appointment">
+        <field name="patient_id" ref="demo_patient_fatima"/>
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="date">2027-03-02</field> <!-- Tuesday -->
+        <field name="time_slot">11.0</field>
+        <field name="state">draft</field>
+    </record>
+    <record id="demo_appt_3" model="hospital.appointment">
+        <field name="patient_id" ref="demo_patient_zainab"/>
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="date">2027-03-05</field> <!-- Friday -->
+        <field name="time_slot">9.5</field>
+        <field name="state">done</field>
+    </record>
+    <record id="demo_appt_4" model="hospital.appointment">
+        <field name="patient_id" ref="demo_patient_usman"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="date">2027-03-03</field> <!-- Wednesday -->
+        <field name="time_slot">9.0</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="demo_appt_5" model="hospital.appointment">
+        <field name="patient_id" ref="demo_patient_ayesha"/>
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="date">2027-03-04</field> <!-- Thursday -->
+        <field name="time_slot">12.0</field>
+        <field name="state">draft</field>
+    </record>
+    <!-- ================= Doctor Leave ================= -->
+    <record id="demo_leave_ahmed" model="hospital.doctor.leave">
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="date_from">2027-03-05</field>
+        <field name="date_to">2027-03-13</field>
+        <field name="reason">Medical Conference</field>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- ================= Ward ================= -->
+     <record id="demo_ward_general" model="hospital.ward">
+        <field name="name">General Ward</field>
+        <field name="floor">1st Floor</field>
+        <field name="capacity">10</field>
+    </record>
+    <record id="demo_ward_icu" model="hospital.ward">
+        <field name="name">ICU</field>
+        <field name="floor">2nd Floor</field>
+        <field name="capacity">4</field>
+    </record>
+
+    <!-- ================= Bed ================= -->
+     <record id="demo_bed_g1" model="hospital.bed">
+        <field name="bed_number">G-101</field>
+        <field name="ward_id" ref="demo_ward_general"/>
+        <field name="patient_id" ref="demo_patient_ali"/>
+    </record>
+    <record id="demo_bed_g2" model="hospital.bed">
+        <field name="bed_number">G-102</field>
+        <field name="ward_id" ref="demo_ward_general"/>
+    </record>
+    <record id="demo_bed_icu1" model="hospital.bed">
+        <field name="bed_number">ICU-01</field>
+        <field name="ward_id" ref="demo_ward_icu"/>
+    </record>
+
+    <!-- ================= Medicine ================= -->
+    <record id="demo_med_atorvastatin" model="hospital.medicine">
+        <field name="name">Atorvastatin 20mg</field>
+        <field name="unit_price">15.0</field>
+        <field name="stock_qty">100.0</field>
+    </record>
+    <record id="demo_med_aspirin" model="hospital.medicine">
+        <field name="name">Aspirin 75mg</field>
+        <field name="unit_price">5.0</field>
+        <field name="stock_qty">200.0</field>
+    </record>
+    <record id="demo_med_metoprolol" model="hospital.medicine">
+        <field name="name">Metoprolol 50mg</field>
+        <field name="unit_price">12.0</field>
+        <field name="stock_qty">150.0</field>
+    </record>
+    <record id="demo_med_ibuprofen" model="hospital.medicine">
+        <field name="name">Ibuprofen 400mg</field>
+        <field name="unit_price">8.0</field>
+        <field name="stock_qty">120.0</field>
+    </record>
+
+    <!-- ================= Prescriptions ================= -->
+    <record id="demo_prescription_1" model="hospital.prescription">
+        <field name="patient_id" ref="demo_patient_ali"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="appointment_id" ref="demo_appt_1"/>
+        <field name="date">2027-03-01</field>
+    </record>
+    <record id="demo_prescription_line_1a" model="hospital.prescription.line">
+        <field name="prescription_id" ref="demo_prescription_1"/>
+        <field name="medicine_id" ref="demo_med_atorvastatin"/>
+        <field name="dosage">1 tablet at night</field>
+        <field name="duration_days">30</field>
+    </record>
+    <record id="demo_prescription_line_1b" model="hospital.prescription.line">
+        <field name="prescription_id" ref="demo_prescription_1"/>
+        <field name="medicine_id" ref="demo_med_aspirin"/>
+        <field name="dosage">1 tablet after breakfast</field>
+        <field name="duration_days">30</field>
+    </record>
+
+    <record id="demo_prescription_2" model="hospital.prescription">
+        <field name="patient_id" ref="demo_patient_usman"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="appointment_id" ref="demo_appt_4"/>
+        <field name="date">2027-03-03</field>
+    </record>
+    <record id="demo_prescription_line_2a" model="hospital.prescription.line">
+        <field name="prescription_id" ref="demo_prescription_2"/>
+        <field name="medicine_id" ref="demo_med_metoprolol"/>
+        <field name="dosage">1 tablet twice a day</field>
+        <field name="duration_days">15</field>
+    </record>
+
+    <record id="demo_prescription_3" model="hospital.prescription">
+        <field name="patient_id" ref="demo_patient_zainab"/>
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="appointment_id" ref="demo_appt_3"/>
+        <field name="date">2027-03-05</field>
+    </record>
+    <record id="demo_prescription_line_3a" model="hospital.prescription.line">
+        <field name="prescription_id" ref="demo_prescription_3"/>
+        <field name="medicine_id" ref="demo_med_ibuprofen"/>
+        <field name="dosage">1 tablet every 8 hours</field>
+        <field name="duration_days">7</field>
+    </record>
+
+    <!-- ================= Lab Tests ================= -->
+    <record id="demo_labtest_1" model="hospital.lab.test">
+        <field name="patient_id" ref="demo_patient_ali"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="appointment_id" ref="demo_appt_1"/>
+        <field name="test_name">Lipid Profile</field>
+        <field name="test_date">2027-03-01</field>
+        <field name="state">result_ready</field>
+        <field name="result">LDL: 110 mg/dL, HDL: 45 mg/dL, Triglycerides: 150 mg/dL</field>
+    </record>
+    <record id="demo_labtest_2" model="hospital.lab.test">
+        <field name="patient_id" ref="demo_patient_usman"/>
+        <field name="doctor_id" ref="demo_doctor_ahmed"/>
+        <field name="appointment_id" ref="demo_appt_4"/>
+        <field name="test_name">ECG</field>
+        <field name="test_date">2027-03-03</field>
+        <field name="state">in_progress</field>
+    </record>
+    <record id="demo_labtest_3" model="hospital.lab.test">
+        <field name="patient_id" ref="demo_patient_zainab"/>
+        <field name="doctor_id" ref="demo_doctor_bilal"/>
+        <field name="appointment_id" ref="demo_appt_3"/>
+        <field name="test_name">X-Ray - Left Knee</field>
+        <field name="test_date">2027-03-05</field>
+        <field name="state">result_ready</field>
+        <field name="result">No fracture detected. Mild soft tissue swelling.</field>
+    </record>
+    <record id="demo_labtest_4" model="hospital.lab.test">
+        <field name="patient_id" ref="demo_patient_fatima"/>
+        <field name="doctor_id" ref="demo_doctor_sara"/>
+        <field name="test_name">Complete Blood Count</field>
+        <field name="test_date">2027-03-02</field>
+        <field name="state">ordered</field>
+    </record>
+
+        <!-- ===================== Invoice ===================== -->
+    <record id="demo_invoice_ali" model="hospital.invoice">
+        <field name="patient_id" ref="demo_patient_ali"/>
+        <field name="source_appointment_id" ref="demo_appt_1"/>
+        <field name="payment_state">unpaid</field>
+    </record>
+    <record id="demo_invoice_line_1" model="hospital.invoice.line">
+        <field name="invoice_id" ref="demo_invoice_ali"/>
+        <field name="description">Consultation Fee</field>
+        <field name="quantity">1</field>
+        <field name="unit_price">1500.0</field>
+    </record>
+    <record id="demo_invoice_line_2" model="hospital.invoice.line">
+        <field name="invoice_id" ref="demo_invoice_ali"/>
+        <field name="description">Lab Charges - Lipid Profile</field>
+        <field name="quantity">1</field>
+        <field name="unit_price">800.0</field>
+    </record>
+
+
+
+    </data>
+</odoo>

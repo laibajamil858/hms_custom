@@ -1,0 +1,46 @@
+<odoo noupdate="1">
+
+    <record id="seq_hospital_patient" model="ir.sequence">
+        <field name="name">Hospital Patient</field>
+        <field name="code">hospital.patient</field>
+        <field name="prefix">PAT/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_hospital_doctor" model="ir.sequence">
+        <field name="name">Hospital Doctor</field>
+        <field name="code">hospital.doctor</field>
+        <field name="prefix">DOC/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_hospital_appointment" model="ir.sequence">
+        <field name="name">Hospital Appointment</field>
+        <field name="code">hospital.appointment</field>
+        <field name="prefix">APT/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_hospital_lab_test" model="ir.sequence">
+        <field name="name">Hospital Lab Test</field>
+        <field name="code">hospital.lab.test</field>
+        <field name="prefix">LAB/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_hospital_medicine" model="ir.sequence">
+        <field name="name">Hospital Medicine</field>
+        <field name="code">hospital.medicine</field>
+        <field name="prefix">MED</field>
+        <field name="padding">4</field>
+    </record>
+
+</odoo>

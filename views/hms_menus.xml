@@ -1,0 +1,58 @@
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_hms_root" name="Hospital Management" sequence="5"/>
+
+    <!-- Operations -->
+    <menuitem id="menu_hms_operations" name="Operations" parent="menu_hms_root" sequence="10"/>
+    <menuitem id="menu_hms_patient" name="Patients" parent="menu_hms_operations"
+              action="action_hms_patient" sequence="10"/>
+    <menuitem id="menu_hms_appointment" name="Appointments" parent="menu_hms_operations"
+              action="action_hms_appointment" sequence="20"/>
+    <menuitem id="menu_hms_prescription" name="Prescriptions" parent="menu_hms_operations"
+              action="action_hms_prescription" sequence="30"/>
+    <menuitem id="menu_hms_lab_test" name="Lab Tests" parent="menu_hms_operations"
+              action="action_hms_lab_test" sequence="40"/>
+    <menuitem id="menu_hms_doctor_roster" name="Doctor Roster" parent="menu_hms_operations"
+              action="action_hms_doctor_roster" sequence="50"/>
+    <menuitem id="menu_hms_invoice" name="Invoice" parent="menu_hms_operations"
+              action="action_hms_invoice" sequence="60"/>
+
+
+    <!-- Configuration -->
+    <menuitem id="menu_hms_configuration" name="Configuration" parent="menu_hms_root" sequence="20"/>
+    <menuitem id="menu_hms_doctor" name="Doctors" parent="menu_hms_configuration"
+              action="action_hms_doctor" sequence="10"/>
+    <menuitem id="menu_hms_department" name="Departments" parent="menu_hms_configuration"
+              action="action_hms_department" sequence="20"/>
+    <menuitem id="menu_hms_doctor_leave" name="Doctor Leave" parent="menu_hms_configuration"
+              action="action_hms_doctor_leave" sequence="30"/>
+    <menuitem id="menu_hms_medicine" name="Medicine" parent="menu_hms_configuration"
+              action="action_hms_medicine" sequence="40"/>
+    <menuitem id="menu_hms_ward" name="Ward" parent="menu_hms_configuration"
+              action="action_hms_ward" sequence="50"/>
+    <menuitem id="menu_hms_bed" name="Beds" parent="menu_hms_configuration"
+              action="action_hms_bed" sequence="60"/>
+
+
+        <!-- Main Reports Parent Menu Root Header Section -->
+    <menuitem id="menu_hms_reports" name="Reports" parent="menu_hms_root" sequence="30"/>
+
+        <!-- Patient Prescription Slip Action Trigger Linked with the New Bridge Action -->
+    <menuitem id="menu_hms_prescription_report" name="Patient Prescription Slip" parent="menu_hms_reports"
+              action="action_prescription_report_menu_bridge" sequence="10"/>
+    <menuitem id="menu_hospital_bed_report" name="Empty Bed List" parent="menu_hms_reports"
+              action="action_hms_bed" sequence="20"/>
+
+        <!-- Dashboard Root Node Branch Setup -->
+    <menuitem id="menu_hms_dashboard" name="Dashboard" parent="menu_hms_root" sequence="5"/>
+
+        <menuitem id="menu_hms_dashboard_views"
+                  name="Analytics Overview"
+                  parent="menu_hms_dashboard"
+                  action="open_hospital_dashboard_action"
+                  sequence="10"/>
+
+
+
+</odoo>

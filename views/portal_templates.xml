@@ -1,0 +1,141 @@
+<odoo>
+    <template id="portal_my_home_menu_hms" name="Portal Layout: HMS Entries Grid Item Placement" inherit_id="portal.portal_my_home" priority="20">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Appointments</t>
+                <t t-set="url" t-value="'/my/appointments'"/>
+                <t t-set="placeholder_count" t-value="'appointment_count'"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Lab Tests</t>
+                <t t-set="url" t-value="'/my/lab_tests'"/>
+                <t t-set="placeholder_count" t-value="'lab_test_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Modified Appointments template to introduce a functional action bar row -->
+    <template id="portal_my_appointments_list_template" name="My Appointments Dashboard List Layout">
+        <t t-call="portal.portal_layout">
+            <div class="row mb-3 mt-2">
+                <div class="col-xl-12 text-right">
+                    <!-- ACTION INTERFACE ACTION BUTTON TO LAUNCH BOOKING CANVAS -->
+                    <a href="/my/appointments/book" class="btn btn-primary btn-md"><i class="fa fa-calendar-plus-o"/> Book New Appointment</a>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="table-responsive">
+                    <table class="table table-hover o_portal_my_doc_table">
+                        <thead>
+                            <tr class="active">
+                                <th>Appointment Code</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="appointments" t-as="appt">
+                                <tr>
+                                    <td><span t-field="appt.appointment_code"/></td>
+                                    <td><span t-field="appt.doctor_id.name"/></td>
+                                    <td><span t-field="appt.date"/></td>
+                                    <td><span class="badge badge-pill badge-info" t-field="appt.state"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- NEW FORM CANVAS SPECIFICATION ROUTE TEMPLATE FOR PATIENT INTERACTION -->
+    <template id="portal_book_appointment_form_template" name="Schedule Medical Appointment Request">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <div class="card card-default">
+                    <div class="card-header bg-primary text-white">
+                        <h4><i class="fa fa-edit"/> Schedule an Appointment Slot</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="/my/appointments/submit" method="post" class="form-horizontal">
+                            <!-- Native security token validation row check parameter missing wrapper handling -->
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label">Patient Identity Reference</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" t-att-value="patient.name" readonly="1" disabled="1"/>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label">Target Consultant Practitioner *</label>
+                                <div class="col-md-9">
+                                    <select name="doctor_id" class="form-control" required="1">
+                                        <option value="">-- Choose your Practitioner --</option>
+                                        <t t-foreach="doctors" t-as="doc">
+                                            <option t-att-value="doc.id"><t t-esc="doc.name"/> (<t t-esc="doc.specialization"/>)</option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label">Requested Target Date *</label>
+                                <div class="col-md-9">
+                                    <input type="date" name="date" class="form-control" required="1"/>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label">Preferred Time Window (Hour Slot)</label>
+                                <div class="col-md-9">
+                                    <input type="number" step="0.5" min="8.0" max="18.0" name="time_slot" class="form-control" value="10.0"/>
+                                    <small class="text-muted">Use float notation format mapping (e.g., 10.5 representing 10:30 AM)</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mt-4">
+                                <div class="col-md-9 offset-md-3">
+                                    <button type="submit" class="btn btn-success btn-md"><i class="fa fa-check-circle"/> Confirm Booking Request</button>
+                                    <a href="/my/appointments" class="btn btn-secondary btn-md ml-2">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_lab_tests_list_template" name="My Lab Tests Dashboard List Layout">
+        <t t-call="portal.portal_layout">
+            <div class="panel panel-default">
+                <div class="table-responsive">
+                    <table class="table table-hover o_portal_my_doc_table">
+                        <thead>
+                            <tr class="active">
+                                <th>Test Name</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="lab_tests" t-as="lab">
+                                <tr>
+                                    <td><span t-field="lab.test_name"/></td>
+                                    <td><span t-field="lab.doctor_id.name"/></td>
+                                    <td><span t-field="lab.test_date"/></td>
+                                    <td><span class="badge badge-pill badge-success" t-field="lab.state"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

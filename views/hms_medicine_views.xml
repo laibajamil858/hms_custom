@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_hospital_medicine_list" model="ir.ui.view">
+        <field name="name">hospital.medicine.list</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="is_low_stock">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="unit_price"/>
+                <field name="stock_qty"/>
+                <field name="low_stock_threshold"/>
+                <field name="is_low_stock" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_medicine_search" model="ir.ui.view">
+        <field name="name">hospital.medicine.search</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Low Stock" name="filter_low_stock"
+                        domain="[('is_low_stock', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_hospital_medicine_form" model="ir.ui.view">
+        <field name="name">hospital.medicine.form</field>
+        <field name="model">hospital.medicine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code" readonly="1"/>
+                        <field name="name"/>
+                        <field name="unit_price"/>
+                        <field name="stock_qty"/>
+                        <field name="low_stock_threshold"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hms_medicine" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">hospital.medicine</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

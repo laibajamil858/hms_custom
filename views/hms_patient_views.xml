@@ -1,0 +1,141 @@
+<odoo>
+
+    <record id="view_hms_patient_list" model="ir.ui.view">
+        <field name="name">hospital.patient.list</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <tree string="Patients" decoration-muted="state == 'discharged'">
+                <field name="patient_code"/>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="doctor_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'admitted'"
+                       decoration-muted="state == 'discharged'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hms_patient_kanban" model="ir.ui.view">
+        <field name="name">hospital.patient.kanban</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="patient_code"/>
+                <field name="state"/>
+                <field name="doctor_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="patient_code"/></div>
+                            <div>Doctor: <field name="doctor_id"/></div>
+                            <span class="badge badge-pill">
+                                <field name="state"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hms_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient">
+                <header>
+                    <button name="action_admit" type="object" string="Admit Patient"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_open_discharge_wizard" type="object"
+                            string="Discharge Patient" class="btn-primary"
+                            context="{'default_patient_id': active_id}"
+                            attrs="{'invisible': [('state', '!=', 'admitted')]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,admitted,discharged"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lab_tests" type="object"
+                                class="oe_stat_button" icon="fa-flask">
+                            <field name="lab_test_count" widget="statinfo"
+                                   string="Lab Tests"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="patient_code" readonly="1"/></h1>
+                        <field name="name" placeholder="Patient Name"/>
+                    </div>
+                    <notebook>
+                        <page string="Basic Info">
+                            <group>
+                                <group>
+                                    <field name="age" readonly="1"/>
+                                    <field name="dob"/>
+                                    <field name="gender"/>
+                                </group>
+                                <group>
+                                    <field name="blood_group"/>
+                                    <field name="contact"/>
+                                    <field name="doctor_id"/>
+                                    <field name="assigned_bed_id" readonly="1" attrs="{'invisible': [('state', '!=', 'admitted')]}"/>
+                                    <field name="insurance_provider"/>
+                                    <field name="policy_number"/>
+                                    <field name="coverage_percentage"/>
+                                    <field name="user_id" string="Portal User Account" placeholder="Select related system user..."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Medical History">
+                            <field name="prescription_ids" readonly="1">
+                                <tree>
+                                    <field name="date"/>
+                                    <field name="doctor_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Appointments">
+                            <field name="appointment_ids" readonly="1">
+                                <tree>
+                                    <field name="appointment_code"/>
+                                    <field name="doctor_id"/>
+                                    <field name="date"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hms_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search string="Search Patients">
+                <field name="name"/>
+                <field name="patient_code"/>
+                <field name="doctor_id"/>
+                <filter string="Admitted" name="filter_admitted" domain="[('state', '=', 'admitted')]"/>
+                <filter string="Discharged" name="filter_discharged" domain="[('state', '=', 'discharged')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Doctor" name="group_doctor" context="{'group_by': 'doctor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hms_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+</odoo>

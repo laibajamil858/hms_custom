@@ -1,0 +1,41 @@
+<odoo>
+    <!-- 1. Calendar View  -->
+    <record id="view_hospital_doctor_roster_calendar" model="ir.ui.view">
+        <field name="name">hospital.appointment.roster.calendar</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Doctor Roster" date_start="date" color="doctor_id" quick_add="False">
+                <field name="patient_id"/>
+                <field name="doctor_id" />
+                <field name="department_id"/>
+                <field name="shift_type"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- 2. Search View  -->
+    <record id="view_hospital_doctor_roster_search" model="ir.ui.view">
+        <field name="name">hospital.appointment.roster.search</field>
+        <field name="model">hospital.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="doctor_id"/>
+                <field name="department_id"/>
+                <field name="shift_type"/>
+                <group expand="0" string="Group By">
+                    <filter string="Doctor" name="group_doctor_roster" context="{'group_by': 'doctor_id'}"/>
+                    <filter string="Department" name="group_department_roster" context="{'group_by': 'department_id'}"/>
+                    <filter string="Shift" name="group_shift_roster" context="{'group_by': 'shift_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 3. Window Action  -->
+    <record id="action_hms_doctor_roster" model="ir.actions.act_window">
+        <field name="name">Doctor Roster</field>
+        <field name="res_model">hospital.appointment</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="search_view_id" ref="view_hospital_doctor_roster_search"/>
+    </record>
+</odoo>

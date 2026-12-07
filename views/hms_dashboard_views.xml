@@ -1,0 +1,117 @@
+<odoo>
+    <data>
+
+        <!-- ======================================================== -->
+        <!-- 1. TOTAL PATIENTS COMPONENTS                             -->
+        <!-- ======================================================== -->
+        <record id="view_dashboard_patients_graph" model="ir.ui.view">
+            <field name="name">hospital.patient.dashboard.graph</field>
+            <field name="model">hospital.patient</field>
+            <field name="arch" type="xml">
+                <graph string="Total Patients" type="bar">
+                    <field name="state" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_dashboard_total_patients" model="ir.actions.act_window">
+            <field name="name">Total Patients Analysis</field>
+            <field name="res_model">hospital.patient</field>
+            <field name="view_mode">graph,pivot,tree</field>
+        </record>
+
+        <!-- ======================================================== -->
+        <!-- 2. TODAY'S APPOINTMENTS COMPONENTS                        -->
+        <!-- ======================================================== -->
+        <record id="view_dashboard_appointments_graph" model="ir.ui.view">
+            <field name="name">hospital.appointment.dashboard.graph</field>
+            <field name="model">hospital.appointment</field>
+            <field name="arch" type="xml">
+                <graph string="Today's Appointments" type="bar">
+                    <field name="doctor_id" type="row"/>
+                    <field name="state" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_dashboard_today_appointments" model="ir.actions.act_window">
+            <field name="name">Today's Appointments</field>
+            <field name="res_model">hospital.appointment</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="domain">[('date', '=', context_today().strftime('%Y-%m-%d'))]</field>
+        </record>
+
+        <!-- ======================================================== -->
+        <!-- 3. PENDING LAB TESTS COMPONENTS                          -->
+        <!-- ======================================================== -->
+        <record id="view_dashboard_lab_tests_graph" model="ir.ui.view">
+            <field name="name">hospital.lab.test.dashboard.graph</field>
+            <field name="model">hospital.lab.test</field>
+            <field name="arch" type="xml">
+                <graph string="Pending Lab Tests" type="bar">
+                    <field name="state" type="row"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_dashboard_pending_lab_tests" model="ir.actions.act_window">
+            <field name="name">Pending Lab Tests</field>
+            <field name="res_model">hospital.lab.test</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="domain">[('state', '!=', 'result_ready')]</field>
+        </record>
+
+        <!-- ======================================================== -->
+        <!-- 4. THIS MONTH'S REVENUE COMPONENTS                       -->
+        <!-- ======================================================== -->
+        <record id="view_dashboard_revenue_graph" model="ir.ui.view">
+            <field name="name">hospital.invoice.dashboard.graph</field>
+            <field name="model">hospital.invoice</field>
+            <field name="arch" type="xml">
+                <graph string="This Month's Revenue" type="bar">
+                    <field name="payment_state" type="row"/>
+                    <field name="amount_total" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_dashboard_month_revenue" model="ir.actions.act_window">
+            <field name="name">This Month's Invoiced Revenue</field>
+            <field name="res_model">hospital.invoice</field>
+            <field name="view_mode">graph,pivot,tree</field>
+            <!-- System generated creation date checking matching logic with safe string format entities -->
+            <field name="domain">[('create_date', '&gt;=', context_today().strftime('%Y-%m-01'))]</field>
+        </record>
+
+        <!-- ======================================================== -->
+        <!-- 5. UNIFIED MASTER DASHBOARD (4-in-1 Screen Layout)       -->
+        <!-- ======================================================== -->
+        <record id="hospital_dashboard_main_board" model="ir.ui.view">
+            <field name="name">hospital.dashboard.main.board</field>
+            <field name="model">board.board</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Hospital Analytics Dashboard">
+                    <board layout="2-2">
+                        <column>
+                            <action name="%(action_dashboard_total_patients)d" string="Total Patient Analytics"/>
+                            <action name="%(action_dashboard_today_appointments)d" string="Today's Appointments"/>
+                        </column>
+                        <column>
+                            <action name="%(action_dashboard_pending_lab_tests)d" string="Pending Lab Operations"/>
+                            <action name="%(action_dashboard_month_revenue)d" string="This Month's Total Revenue"/>
+                        </column>
+                    </board>
+                </form>
+            </field>
+        </record>
+
+        <record id="open_hospital_dashboard_action" model="ir.actions.act_window">
+            <field name="name">Hospital Dashboard</field>
+            <field name="res_model">board.board</field>
+            <field name="view_mode">form</field>
+            <field name="usage">menu</field>
+            <field name="view_id" ref="hospital_dashboard_main_board"/>
+        </record>
+    </data>
+</odoo>

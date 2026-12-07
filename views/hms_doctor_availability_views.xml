@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="view_hms_doctor_availability_list" model="ir.ui.view">
+        <field name="name">hospital.doctor.availability.list</field>
+        <field name="model">hospital.doctor.availability</field>
+        <field name="arch" type="xml">
+            <tree string="Weekly Availability" editable="bottom">
+                <field name="day_of_week"/>
+                <field name="time_from" widget="float_time"/>
+                <field name="time_to" widget="float_time"/>
+                <field name="is_active"/>
+                <field name="shift_type"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

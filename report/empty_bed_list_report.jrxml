@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="empty_bed_list_report" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="04448e5e-e3d9-4f76-9599-913ff3be9e01">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+            w.name AS ward_name,
+            b.bed_number AS bed_number,
+            w.floor AS floor
+        FROM
+            hospital_bed b
+        JOIN
+            hospital_ward w ON b.ward_id = w.id
+        WHERE
+            b.is_occupied = false
+        ORDER BY
+            w.name, b.bed_number]]>
+	</queryString>
+	<field name="ward_name" class="java.lang.String"/>
+	<field name="bed_number" class="java.lang.String"/>
+	<field name="floor" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="170" splitType="Stretch">
+			<image>
+				<reportElement x="10" y="21" width="110" height="88" uuid="422d6039-a896-4e02-ad51-3dbf18d22eb6"/>
+				<imageExpression><![CDATA["C:\\Users\\AL Rehman\\Pictures\\h.jpg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="120" y="28" width="405" height="40" uuid="c5c33dc9-d12d-42c9-8b42-e552a2964a3a"/>
+				<textElement textAlignment="Center">
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[City Healthcare Hospital]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="214" y="79" width="183" height="30" uuid="502902fc-e0a3-4930-afd9-bc23d2b7ce16"/>
+				<textElement>
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Report: Empty Bed List]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="139" width="124" height="20" uuid="46387b54-6ae4-48cb-9951-4aa257c9a44a"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Generated Date: ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="134" y="139" width="100" height="20" uuid="9493342d-fa5e-4dbd-b99d-93216a375803"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="56" splitType="Stretch">
+			<staticText>
+				<reportElement x="10" y="11" width="180" height="30" uuid="6454b75b-b44e-4a36-9daf-5e7dd11ff63c"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ward]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="190" y="11" width="177" height="30" uuid="83d69b96-c2e7-4f23-bd61-e46863938f35"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bed Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="367" y="11" width="171" height="30" uuid="ccae59c9-1dcd-48f8-b38d-a211d1dd913c"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Floor]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="49" splitType="Stretch">
+			<textField>
+				<reportElement x="10" y="0" width="180" height="25" uuid="4d03da14-e483-4813-8326-ae330885cf14"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ward_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="190" y="0" width="177" height="25" uuid="d6fb9d87-ac59-4e99-a5bc-619137b3642e"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bed_number}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="367" y="0" width="171" height="25" uuid="29ec5d1a-f704-45ba-8855-93da17ff7bcf"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{floor}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

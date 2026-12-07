@@ -1,0 +1,14 @@
+<odoo>
+
+    <record id="action_report_hms_prescription" model="ir.actions.report">
+        <field name="name">Patient Prescription Slip</field>
+        <field name="model">hospital.prescription</field>
+        <field name="report_type">jasper</field>
+        <field name="report_name">hms_custom.hms_prescription_report</field>
+        <field name="report_file">hms_custom/report/hms_prescription_report.jrxml</field>
+        <field name="binding_model_id" ref="model_hospital_prescription"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Prescription Slip'</field>
+    </record>
+
+</odoo>

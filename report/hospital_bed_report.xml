@@ -1,0 +1,14 @@
+<odoo>
+    <!-- Your Jasper Report Configuration -->
+    <record id="action_report_empty_bed_list" model="ir.actions.report">
+        <field name="name">Empty Bed List</field>
+        <field name="model">hospital.bed</field>
+        <field name="report_type">jasper</field>
+        <field name="report_name">hms_custom.empty_bed_list_report</field>
+        <field name="report_file">hms_custom/report/empty_bed_list_report.jrxml</field>
+        <field name="binding_model_id" ref="model_hospital_bed"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+</odoo>

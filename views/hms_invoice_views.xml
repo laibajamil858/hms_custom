@@ -1,0 +1,62 @@
+<odoo>
+    <record id="view_hospital_invoice_list" model="ir.ui.view">
+        <field name="name">hospital.invoice.list</field>
+        <field name="model">hospital.invoice</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="amount_total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="payment_state" widget="badge"
+                       decoration-danger="payment_state == 'unpaid'"
+                       decoration-warning="payment_state == 'partial'"
+                       decoration-success="payment_state == 'paid'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_invoice_form" model="ir.ui.view">
+        <field name="name">hospital.invoice.form</field>
+        <field name="model">hospital.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_partial" type="object" string="Mark Partially Paid"
+                            attrs="{'invisible': [('payment_state', '!=', 'unpaid')]}"/>
+                    <button name="action_mark_paid" type="object" string="Mark Paid"
+                            class="btn-primary"
+                            attrs="{'invisible': [('payment_state', '=', 'paid')]}"/>
+                    <field name="payment_state" widget="statusbar"
+                           statusbar_visible="unpaid,partial,paid"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="patient_id"/>
+                        <field name="source_appointment_id"/>
+                        <field name="source_prescription_id"/>
+                        <field name="source_lab_test_id"/>
+                    </group>
+                    <field name="invoice_line_ids">
+                        <tree editable="bottom">
+                            <field name="description"/>
+                            <field name="quantity"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="unit_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="subtotal" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        </tree>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="amount_total" widget="monetary" options="{'currency_field': 'currency_id'}" class="oe_subtotal_footer_separator"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hms_invoice" model="ir.actions.act_window">
+        <field name="name">Invoices</field>
+        <field name="res_model">hospital.invoice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
